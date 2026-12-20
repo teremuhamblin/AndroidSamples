@@ -94,8 +94,7 @@ Le dépôt suit une structure AOSP‑like, avec des modules isolés, documentés
 
 🛰️ Architecture — Vue d’ensemble
 
-`mermaid
-flowchart TD
+```mermaid
 
     A[AndroidSamples] --> B[Provisioning QR/NFC]
     A --> C[Device Owner]
@@ -125,7 +124,7 @@ flowchart TD
 
     H --> H1[Profile APIs]
     H --> H2[Data Separation]
-`
+```
 
 ---
 
@@ -166,29 +165,3 @@ Ce dépôt est sous licence Apache 2.0.
 ✨ Optimisé pour ingénieurs Android, architectes MDM/EMM, experts Enterprise Mobility  
 
 ---
-
-🚀 Tu veux aller plus loin ?
-
-Je peux générer pour toi :
-
-🔥 README.md v4.0
-- Header SVG animé  
-- Badges dynamiques par module + version + CI  
-- Tableaux AOSP‑style  
-- Sections Enterprise Mobility  
-- Diagrammes Mermaid avancés (flows provisioning DO/PO)
-
-🔥 Structure complète AndroidSamples Enterprise
-Avec 8 modules, build.gradle.kts, manifests, code minimal.
-
-🔥 CI/CD GitHub Actions Enterprise
-- Build  
-- Lint  
-- Security  
-- Release auto  
-- Badges dynamiques
-
-🔥 Version Catalog (libs.versions.toml)
-Style Google / Microsoft.
-
-Dis‑moi ce que tu veux que je génère en premier.
