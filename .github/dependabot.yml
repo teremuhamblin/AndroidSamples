@@ -15,6 +15,13 @@ updates:
     commit-message:
       prefix: "gradle"
       include: "scope"
+    groups:
+      gradle-dependencies:
+        patterns:
+          - "*gradle*"
+          - "*kotlin*"
+          - "*androidx*"
+          - "*agp*"
 
   # 2. Mise à jour des actions GitHub
   - package-ecosystem: "github-actions"
@@ -29,6 +36,10 @@ updates:
     commit-message:
       prefix: "ci"
       include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   # 3. Scan de sécurité (CVE)
   - package-ecosystem: "github-actions"
@@ -43,6 +54,10 @@ updates:
     commit-message:
       prefix: "security"
       include: "scope"
+    groups:
+      security-updates:
+        patterns:
+          - "*"
 
   # 4. Mise à jour Kotlin / AndroidX / AGP (via Gradle)
   - package-ecosystem: "gradle"
@@ -58,22 +73,7 @@ updates:
     commit-message:
       prefix: "android"
       include: "scope"
-
-# 5. Regroupement automatique des PR
-groups:
-  gradle-dependencies:
-    patterns:
-      - "*gradle*"
-      - "*kotlin*"
-      - "*androidx*"
-      - "*agp*"
-
-  github-actions:
-    patterns:
-      - "actions/*"
-      - "*github-actions*"
-
-  security-updates:
-    patterns:
-      - "*security*"
-      - "*cve*"
+    groups:
+      android-dependencies:
+        patterns:
+          - "*"

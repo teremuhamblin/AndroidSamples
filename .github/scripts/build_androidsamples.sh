@@ -1,5 +1,5 @@
 #!/bin/bash
-set -xe
+set -euo pipefail
 
 # ============================================================
 # AndroidSamples CI Build Script (Enterprise Edition)
