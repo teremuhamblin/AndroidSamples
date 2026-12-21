@@ -6,14 +6,19 @@
 
 <p align="center">
   <a href="https://github.com/teremuhamblin/AndroidSamples/actions/workflows/android-ci.yml">
-    <img alt="Android CI" src="https://img.shields.io/github/actions/workflow/status/teremuhamblin/AndroidSamples/android-ci.yml?branch=main&label=Android%20CI&style=for-the-badge&logo=githubactions&logoColor=white">
+  <img alt="Android CI" src="https://img.shields.io/github/actions/workflow/status/teremuhamblin/AndroidSamples/android-ci.yml?branch=main&label=Android%20CI&style=for-the-badge&logo=githubactions&logoColor=white">
   </a>
   <a href="https://github.com/teremuhamblin/AndroidSamples/actions/workflows/lint-check.yml">
-    <img alt="Lint Check" src="https://img.shields.io/github/actions/workflow/status/teremuhamblin/AndroidSamples/lint-check.yml?branch=main&label=Lint&style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Lint Check" src="https://img.shields.io/github/actions/workflow/status/teremuhamblin/AndroidSamples/lint-check.yml?branch=main&label=Lint&style=for-the-badge&logo=android&logoColor=white">
   </a>
+
+---
+
   <img alt="Licence Apache 2.0" src="https://img.shields.io/github/license/teremuhamblin/AndroidSamples?style=for-the-badge&color=blueviolet">
   <img alt="Langage Kotlin" src="https://img.shields.io/badge/Kotlin-Android-blueviolet?style=for-the-badge&logo=kotlin&logoColor=white">
 </p>
+
+---
 
 **AndroidSamples** est une collection de démonstrateurs Android centrée sur Android Enterprise, le provisioning des appareils, les politiques d’administration et les environnements de travail gérés.
 
