@@ -1,4 +1,6 @@
 ###### structure.md >> markdown
+# AndroidSamples
+### Documentation 
 ```text
 - Un *root* modernisé  
 - Un dossier **projects**/
@@ -52,6 +54,8 @@ AndroidSamples/
 │   └── README-docs.md
 │
 ├── .github/
+│   ├── CONTRIBUTING.md
+│   ├── CODEOWNERS
 │   ├── MAINTAINERS.md
 │   ├── CODE_OF_CONDUCT.md
 │   ├── SUPPORT.md
@@ -74,8 +78,6 @@ AndroidSamples/
 ├── .gitattributes
 ├── renovate.json
 ├── LICENSE
-├── CODEOWNERS 
-├── CONTRIBUTING.md
 └── README.md
 ```
 
