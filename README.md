@@ -177,6 +177,159 @@ flowchart TB
     style U fill:#2A1F0B,stroke:#FFC107,color:#E6EDF3
 ```
 
+## 🏗️ Architecture
+
+> [!NOTE]
+> Cette section distingue ce qui est **🟢 implémenté** (module `provisioning-qr`) de ce qui est **🟣 cible** (couches `sources/`, modules Enterprise). Les éléments cibles décrivent l'architecture visée et ne sont pas encore des modules Gradle.
+
+### 🎯 Principes directeurs
+
+| Principe | Description |
+|---|---|
+| 🧩 Modularité | Un démonstrateur = un module Gradle autonome dans `projects/` |
+| ♻️ Mutualisation | Le code commun est centralisé dans `sources/` pour éviter la duplication |
+| 🛡️ Isolation Enterprise | Toute la logique Android Enterprise est regroupée dans une seule couche |
+| 🧪 Testabilité | Logique métier séparée de l'UI (payload et encodage testables sans appareil) |
+| 🔐 Sécurité par défaut | Valeurs d'exemple fictives, aucun secret embarqué |
+
+### 🧱 Couches et dépendances
+
+```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#0D1117",
+    "primaryColor": "#161B22",
+    "primaryTextColor": "#E6EDF3",
+    "primaryBorderColor": "#3DDC84",
+    "lineColor": "#00B8D4",
+    "fontFamily": "Inter, Segoe UI, sans-serif"
+  }
+}}%%
+flowchart TB
+    subgraph L1["📱 Couche Application · projects/"]
+        PQR["🟢 provisioning-qr"]
+        DO["🟣 device-owner-demo"]
+        PO["🟣 profile-owner-demo"]
+        WP["🟣 work-profile-demo"]
+    end
+
+    subgraph L2["🛡️ Couche Enterprise · sources/enterprise"]
+        RCV["DeviceAdminReceiver"]
+        POL["Policies DO / PO"]
+        PRV["Provisioning helpers"]
+    end
+
+    subgraph L3["⚙️ Couche Core · sources/core"]
+        BASE["BaseActivity / BaseFragment"]
+        PERM["Permissions"]
+        LOG["Logging"]
+    end
+
+    subgraph L4["🧰 Couche Utils · sources/utils"]
+        JSON["JSON"]
+        NET["Réseau"]
+        CRY["Crypto"]
+        FS["Fichiers"]
+    end
+
+    L1 --> L2
+    L1 --> L3
+    L2 --> L3
+    L2 --> L4
+    L3 --> L4
+
+    classDef done fill:#0F2A1D,stroke:#3DDC84,stroke-width:2px,color:#E6EDF3;
+    classDef plan fill:#1E1B3A,stroke:#7F52FF,stroke-width:2px,stroke-dasharray:5 3,color:#E6EDF3;
+    class PQR done;
+    class DO,PO,WP,RCV,POL,PRV,BASE,PERM,LOG,JSON,NET,CRY,FS plan;
+```
+
+**Règle de dépendance** : les flèches vont toujours vers le bas. Une couche ne connaît jamais celles qui sont au-dessus d'elle, et `utils/` ne dépend d'aucune autre couche du projet.
+
+### 🔬 Module provisioning-qr
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#161B22","primaryTextColor":"#E6EDF3","primaryBorderColor":"#00B8D4","lineColor":"#3DDC84","background":"#0D1117"}}}%%
+flowchart LR
+    U(["🧑‍💼 Utilisateur"]) --> UI["🖥️ MainActivity"]
+    UI -->|"paramètres"| PAY["🧾 ProvisioningPayload<br/>org.json"]
+    PAY -->|"JSON"| GEN["🔳 QrGenerator<br/>ZXing"]
+    GEN -->|"Bitmap"| UI
+    UI --> OUT(["📲 QR affiché"])
+
+    style UI fill:#0F2A1D,stroke:#3DDC84,color:#E6EDF3
+    style PAY fill:#0B2530,stroke:#00B8D4,color:#E6EDF3
+    style GEN fill:#1E1B3A,stroke:#7F52FF,color:#E6EDF3
+```
+
+| Composant | Rôle | Technologie |
+|---|---|---|
+| 🖥️ `MainActivity` | Interface de démonstration, affichage du QR | Android SDK |
+| 🧾 `ProvisioningPayload` | Construction du JSON de provisioning Android Enterprise | `org.json` |
+| 🔳 `QrGenerator` | Encodage du payload en image QR | ZXing |
+
+**Paramètres couverts par le payload** : composant administrateur, Wi-Fi, nom de l'organisation et clés standard Android Enterprise.
+
+### 🧬 Modèle de classes
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#161B22","primaryTextColor":"#E6EDF3","primaryBorderColor":"#7F52FF","lineColor":"#00B8D4","background":"#0D1117"}}}%%
+classDiagram
+    direction LR
+    class MainActivity {
+        +onCreate()
+    }
+    class ProvisioningPayload {
+        +toJson() String
+    }
+    class QrGenerator {
+        +generate(content) Bitmap
+    }
+    MainActivity --> ProvisioningPayload : construit
+    MainActivity --> QrGenerator : utilise
+    QrGenerator ..> ProvisioningPayload : encode le JSON
+```
+
+> [!TIP]
+> Les signatures sont indicatives. Alignez-les avec les noms réels du code (`toJson`, `generate`, etc.).
+
+### 🛡️ Modèle Enterprise cible
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#161B22","primaryTextColor":"#E6EDF3","primaryBorderColor":"#FFC107","lineColor":"#3DDC84","background":"#0D1117"}}}%%
+stateDiagram-v2
+    [*] --> NonGéré
+    NonGéré --> Provisioning : scan du QR / intent
+    Provisioning --> DeviceOwner : appareil entier
+    Provisioning --> ProfileOwner : profil professionnel
+    DeviceOwner --> Policies : application des règles
+    ProfileOwner --> Policies
+    Policies --> Conforme
+    Conforme --> [*]
+```
+
+| Mode | Périmètre | Usage typique |
+|---|---|---|
+| 🏢 Device Owner (DO) | Appareil entier | Appareil d'entreprise dédié |
+| 💼 Profile Owner (PO) | Profil professionnel uniquement | BYOD, séparation pro/perso |
+
+### 📐 Décisions d'architecture
+
+| # | Décision | Justification |
+|---|---|---|
+| 1 | Modules Gradle indépendants par démonstrateur | Compilation et tests isolés |
+| 2 | `org.json` pour le payload | Disponible dans le SDK Android, aucune dépendance ajoutée |
+| 3 | ZXing pour l'encodage QR | Bibliothèque éprouvée et largement utilisée |
+| 4 | `minSdk` 26, `compileSdk` 34 | Compatibilité Android 8.0+ avec les API récentes |
+| 5 | Couches `sources/` en feuille de route | Éviter la duplication quand les modules DO/PO/Work Profile arriveront |
+
+### 📚 Documentation associée
+
+- 🌐 [Architecture globale](docs/architecture/global-architecture.md)
+- 🔄 [Flow de provisioning](docs/architecture/provisioning-flow.md)
+- 🛡️ [Politiques Enterprise](docs/architecture/enterprise-policies.md)
+
 > [!NOTE]
 > Les couches `sources/` sont des espaces réservés : elles décrivent l'architecture visée, pas encore des modules Gradle intégrés.
 
