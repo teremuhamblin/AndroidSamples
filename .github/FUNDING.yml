@@ -18,16 +18,16 @@ github: teremuhamblin
 # ------------------------------------------------------------
 # Laisse vide si non utilisé. GitHub ignore automatiquement
 # les champs non renseignés.
-patreon: ""            # https://patreon.com/
-open_collective: ""    # https://opencollective.com/
-ko_fi: ""              # https://ko-fi.com/
-liberapay: ""          # https://liberapay.com/
-issuehunt: ""          # https://issuehunt.io/
-otechie: ""            # https://otechie.com/
-tidelift: ""           # https://tidelift.com/
-community_bridge: ""   # https://communitybridge.org/
-lfx_crowdfunding: ""   # https://lfx.linuxfoundation.org/
-
+# patreon: ""            # https://patreon.com/
+# open_collective: ""    # https://opencollective.com/
+# ko_fi: ""              # https://ko-fi.com/
+# liberapay: ""          # https://liberapay.com/
+# issuehunt: ""          # https://issuehunt.io/
+# otechie: ""            # https://otechie.com/
+# tidelift: ""           # https://tidelift.com/
+# community_bridge: ""   # https://communitybridge.org/
+# lfx_crowdfunding: ""   # https://lfx.linuxfoundation.org/
+custom: https://.github.com/teremuhamblin/AndroidSamples
 # ------------------------------------------------------------
 # 3. Section Enterprise — Extensions internes
 # ------------------------------------------------------------
